@@ -1,75 +1,10 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Present Like a Pro: 3-Mission SDL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<header class="topbar">
-  <div class="brand"><span class="brandIcon">⚡</span><span>Present Like a Pro</span></div>
-  <div class="hud"><span id="playerTag">Guest</span><span class="xp">⭐ <b id="xp">0</b> XP</span></div>
-</header>
-<main>
-  <section id="start" class="screen active hero">
-    <div class="heroCopy">
-      <span class="eyebrow">SINGLE-PLAYER SDL QUEST</span>
-      <h1>Beat 3 missions.<br><span>Own the stage.</span></h1>
-      <p>Build your delivery, speech and slides. Your progress saves on this device.</p>
-      <div class="missionPreview">
-        <div>🎤<b>Mission 1</b><small>Delivery</small></div><div>✍️<b>Mission 2</b><small>Script</small></div><div>🎨<b>Mission 3</b><small>Slides</small></div>
-      </div>
-    </div>
-    <form id="joinForm" class="panel joinPanel">
-      <h2>Player check-in</h2><p>Enter your details to begin.</p>
-      <label>Full name<input id="studentName" required maxlength="80" placeholder="e.g. Nur Aisyah"></label>
-      <label>Class<input id="studentClass" required maxlength="40" placeholder="e.g. CK2401A"></label>
-      <button class="primary" type="submit">Start mission ▶</button>
-      <small>Your written work is sent to your lecturer's Google Sheet when you complete each mission.</small>
-    </form>
-  </section>
-
-  <section id="game" class="screen">
-    <aside class="map panel">
-      <div class="progressLabel"><span>Quest progress</span><b id="progressText">0/3</b></div>
-      <div class="progress"><i id="progressBar"></i></div>
-      <button class="nav active" data-mission="1"><span>🎤</span><div><b>Mission 1</b><small>Voice & body</small></div><em id="status1">PLAY</em></button>
-      <button class="nav locked" data-mission="2"><span>✍️</span><div><b>Mission 2</b><small>Build the speech</small></div><em id="status2">🔒</em></button>
-      <button class="nav locked" data-mission="3"><span>🎨</span><div><b>Mission 3</b><small>Design the slides</small></div><em id="status3">🔒</em></button>
-      <button id="resetBtn" class="ghost small">Reset my progress</button>
-    </aside>
-
-    <div class="missionArea">
-      <article id="mission1" class="mission active">
-        <div class="missionHead"><div><span class="eyebrow">MISSION 1 · 100 XP</span><h2>Don't Sound Like a Robot</h2><p>Create a confident 30-second opening.</p></div><span class="bigEmoji">🎤</span></div>
-        <div class="card example"><span class="chip">WORKED EXAMPLE</span><h3>Topic: Why students need more sleep</h3><div class="compare"><div class="bad"><b>❌ Weak</b><p>“Today I am talking about why sleep is important...”</p><small>Flat voice · looking down · no pause</small></div><div class="good"><b>✅ Strong</b><p>“Be honest. How many of you slept after midnight last night?” <strong>[PAUSE]</strong></p><small>Clear · eye contact · natural gesture</small></div></div></div>
-        <div class="card"><h3>1. Try it</h3><p>Record a 30-second opening on your phone. Use a clear voice, pause once, look up and use one natural gesture.</p><label>My presentation topic<input id="m1Topic" maxlength="150" placeholder="e.g. Why students need more sleep"></label><label>My opening lines<textarea id="m1Opening" rows="4" placeholder="Write exactly what you will say..."></textarea></label></div>
-        <div class="card"><h3>2. Replay check</h3><div class="checks"><label><input type="checkbox" class="m1check"> I can hear every word</label><label><input type="checkbox" class="m1check"> I did not rush</label><label><input type="checkbox" class="m1check"> I looked up</label><label><input type="checkbox" class="m1check"> I used a natural gesture</label></div><label>One upgrade I made<input id="m1Upgrade" placeholder="e.g. I added a pause after my question"></label><label>Optional video link<input id="m1Link" type="url" placeholder="OneDrive / Google Drive link with viewing access"></label></div>
-        <button class="primary complete" data-complete="1">Complete Mission 1 +100 XP</button>
-      </article>
-
-      <article id="mission2" class="mission">
-        <div class="missionHead"><div><span class="eyebrow">MISSION 2 · 150 XP</span><h2>Build a Speech People Follow</h2><p>Hook → Two big ideas → Strong finish.</p></div><span class="bigEmoji">✍️</span></div>
-        <div class="card example"><span class="chip">WORKED EXAMPLE</span><h3>Why students need more sleep</h3><p><b>🪝 Hook:</b> “How many of you slept after midnight last night?”</p><p><b>💡 Idea 1:</b> Less sleep means less energy. <i>Example: fighting to stay awake in first lesson.</i></p><p><b>💡 Idea 2:</b> Sleep affects concentration. <i>Evidence: add one fact from a reliable source.</i></p><p><b>🎯 Finish:</b> “One less video. One more hour of sleep.”</p></div>
-        <div class="card"><h3>Build your script</h3><label>🪝 Hook<textarea id="m2Hook" rows="2" placeholder="Try: How many of you...? / Imagine... / Most people think..."></textarea></label><div class="two"><label>💡 Big idea 1<textarea id="m2Idea1" rows="3"></textarea></label><label>Example or evidence<textarea id="m2Evidence1" rows="3"></textarea></label><label>💡 Big idea 2<textarea id="m2Idea2" rows="3"></textarea></label><label>Example or evidence<textarea id="m2Evidence2" rows="3"></textarea></label></div><label>🔎 Source link or title<input id="m2Source" placeholder="Use a credible source"></label><label>🎯 Strong finish<textarea id="m2Finish" rows="3" placeholder="What is the ONE line you want them to remember?"></textarea></label><label>Full 3-minute speech script<textarea id="m2Script" rows="10" placeholder="Put the parts together. Say it aloud, then edit it."></textarea></label><div class="wordMeter"><span>Suggested: 330–450 words</span><b><span id="wordCount">0</span> words</b></div></div>
-        <button class="primary complete" data-complete="2">Complete Mission 2 +150 XP</button>
-      </article>
-
-      <article id="mission3" class="mission">
-        <div class="missionHead"><div><span class="eyebrow">FINAL MISSION · 200 XP</span><h2>Make Slides Worth Looking At</h2><p>Create five slides in Canva or PowerPoint.</p></div><span class="bigEmoji">🎨</span></div>
-        <div class="card example"><span class="chip">5-SLIDE BLUEPRINT</span><div class="slideRow"><div><b>1</b><span>Hook</span><small>SLEPT AFTER MIDNIGHT?</small></div><div><b>2</b><span>Idea 1</span><small>NO SLEEP = NO ENERGY</small></div><div><b>3</b><span>Show it</span><small>Photo / example / data</small></div><div><b>4</b><span>Idea 2</span><small>YOUR BRAIN NEEDS SLEEP</small></div><div><b>5</b><span>Finish</span><small>ONE LESS VIDEO...</small></div></div></div>
-        <div class="card"><h3>Design rules</h3><div class="ruleGrid"><div><b>3 seconds</b><span>Main message is instantly clear</span></div><div><b>≤15 words</b><span>Use keywords, not paragraphs</span></div><div><b>1 visual</b><span>Choose an image that helps</span></div><div><b>1 style</b><span>Keep fonts and colours consistent</span></div></div><label>My five-slide plan<textarea id="m3Plan" rows="7" placeholder="Slide 1: ...&#10;Slide 2: ...&#10;Slide 3: ...&#10;Slide 4: ...&#10;Slide 5: ..."></textarea></label><label>Canva or PowerPoint sharing link<input id="m3Link" type="url" placeholder="Paste a viewable link"></label><div class="checks"><label><input type="checkbox" class="m3check"> Each slide has one message</label><label><input type="checkbox" class="m3check"> No long paragraphs</label><label><input type="checkbox" class="m3check"> Text is readable</label><label><input type="checkbox" class="m3check"> Sources are shown</label></div></div>
-        <button class="primary complete" data-complete="3">Complete Final Mission +200 XP</button>
-      </article>
-
-      <article id="victory" class="mission victory"><div class="trophy">🏆</div><span class="eyebrow">QUEST COMPLETE</span><h2>You are presentation-ready!</h2><p id="victoryText"></p><div class="scoreCard"><b>450 XP</b><span>3 missions completed</span></div><p>Your outputs have been submitted. Rehearse once more before the real presentation.</p><button id="reviewBtn" class="primary">Review my work</button></article>
-    </div>
-  </section>
-</main>
-<footer>Present Like a Pro · SDL Quest</footer>
-<script src="app.js"></script>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Present Like You Mean It</title><link rel="stylesheet" href="style.css"><script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script defer src="app.js"></script></head><body><header><div class="brand">⚡ PRESENT LAB</div><div class="hud"><span id="player">Guest</span><b><span id="xp">0</span> XP</b></div></header><main>
+<section id="start" class="screen active"><div class="hero"><span class="tag">DELIVERY MISSION</span><h1>Present Like You <em>Mean It.</em></h1><p>Five short challenges. One 30–45 second introduction. A PDF you can submit.</p><div class="steps"><span>🧍 Body</span><span>🙌 Gestures</span><span>🎙 Voice</span><span>🙂 Facial expression</span><span>🎬 Recording</span></div></div><form id="join" class="card"><h2>Player check-in</h2><label>Name<input id="name" required maxlength="80" placeholder="Your full name"></label><label>Class<input id="className" required maxlength="40" placeholder="e.g. CK2401A"></label><button>Start mission →</button></form></section>
+<section id="game" class="screen"><aside><h3>Mission map</h3><div class="bar"><i id="bar"></i></div><nav id="nav"></nav><button id="reset" class="light">Reset</button></aside><div class="stage">
+<article class="task active" data-task="1"><div class="head"><span>CHALLENGE 1 OF 5</span><h2>Body Language Detective 🧍</h2></div><div class="card"><h3>Spot the problems</h3><p>Alex turns to read the screen, rocks from side to side, looks at only one person and plays with a pen.</p><p><b>Select the three clearest problems.</b></p><div class="choices" id="bodyChoices"><label><input type="checkbox" value="Looks at only one person"> Looks at only one person</label><label><input type="checkbox" value="Uses slides"> Uses slides</label><label><input type="checkbox" value="Rocks side to side"> Rocks side to side</label><label><input type="checkbox" value="Plays with a pen"> Plays with a pen</label><label><input type="checkbox" value="Stands at the front"> Stands at the front</label></div><label>One body-language mistake I need to avoid<textarea id="bodyReflection" rows="3" placeholder="e.g. Looking down at the screen while speaking"></textarea></label></div><button class="next" data-next="2">Check & continue →</button></article>
+<article class="task" data-task="2"><div class="head"><span>CHALLENGE 2 OF 5</span><h2>Make Your Hands Useful 🙌</h2></div><div class="card"><h3>Four useful gestures</h3><div class="grid"><div><b>LIST</b><small>Use fingers for numbered points.</small></div><div><b>SIZE</b><small>Show small, large, rise or fall.</small></div><div><b>DIRECTION</b><small>Use an open palm towards an item.</small></div><div><b>CONTRAST</b><small>Use left and right for two options.</small></div></div><label>Write one sentence from your presentation<textarea id="gestureLine" rows="2" placeholder="e.g. There are three reasons exercise helps students."></textarea></label><label>Choose the gesture<select id="gestureType"><option value="">Select one</option><option>LIST</option><option>SIZE</option><option>DIRECTION</option><option>CONTRAST</option></select></label><label>Describe what your hands will do<input id="gestureAction" placeholder="e.g. Hold up 1, 2 and 3 fingers"></label></div><button class="next" data-next="3">Save & continue →</button></article>
+<article class="task" data-task="3"><div class="head"><span>CHALLENGE 3 OF 5</span><h2>Control Your Voice 🎙</h2></div><div class="card"><h3>CAPIT</h3><div class="capit"><span><b>C</b>Clarity</span><span><b>A</b>Audibility</span><span><b>P</b>Pace</span><span><b>I</b>Intonation</span><span><b>T</b>Tone</span></div><p>Ravi cannot be heard at the back, speaks too quickly and sounds flat.</p><div class="three"><label>Back row cannot hear<select id="capit1"><option></option><option>Clarity</option><option>Audibility</option><option>Pace</option><option>Intonation</option><option>Tone</option></select></label><label>Speaks too quickly<select id="capit2"><option></option><option>Clarity</option><option>Audibility</option><option>Pace</option><option>Intonation</option><option>Tone</option></select></label><label>Voice sounds flat<select id="capit3"><option></option><option>Clarity</option><option>Audibility</option><option>Pace</option><option>Intonation</option><option>Tone</option></select></label></div><label>My biggest CAPIT challenge<select id="capitRisk"><option></option><option>Clarity</option><option>Audibility</option><option>Pace</option><option>Intonation</option><option>Tone</option></select></label></div><button class="next" data-next="4">Check & continue →</button></article>
+<article class="task" data-task="4"><div class="head"><span>CHALLENGE 4 OF 5</span><h2>Face + Voice Practice 🙂</h2></div><div class="card"><h3>Say it three ways</h3><p>Say: <b>“I’ve got something important to show you today.”</b></p><ol><li>Keep the same expression.</li><li>Exaggerate every expression.</li><li>Use a natural expression that matches the message.</li></ol><label>Which version works best?<select id="faceChoice"><option></option><option>A — No expression</option><option>B — Exaggerated expression</option><option>C — Natural expression</option></select></label><h3>Mark your introduction</h3><p>Use <b>/</b> for a pause, <b>CAPITALS</b> for emphasis and <b>😊</b> where expression should change.</p><label>My topic<input id="topic" placeholder="e.g. Why students need more sleep"></label><label>My marked-up introduction<textarea id="intro" rows="7" placeholder="😊 QUICK QUESTION / How many of you slept after MIDNIGHT last night? / Today I will show..."></textarea></label></div><button class="next" data-next="5">Ready to record →</button></article>
+<article class="task" data-task="5"><div class="head"><span>FINAL CHALLENGE</span><h2>30–45 Second Boss Battle 🎬</h2></div><div class="card"><div class="recordGrid"><div><video id="preview" autoplay muted playsinline></video><div class="recordBtns"><button id="camera" type="button">Enable camera</button><button id="record" type="button" disabled>● Record</button><button id="stop" type="button" disabled>■ Stop</button></div><a id="videoDownload" class="download hidden">Download recording</a></div><div><h3>Before recording</h3><ul><li>Plant both feet.</li><li>Face the camera.</li><li>Use natural facial expression.</li><li>Speak clearly and loudly enough.</li><li>Pause and emphasise key words.</li></ul><p class="note">Your recording stays on this device. Download it before leaving the page.</p></div></div><h3>Replay twice</h3><p><b>Replay 1:</b> Mute the video. Check face, eye contact and posture.</p><p><b>Replay 2:</b> Look away. Check CAPIT.</p><label>My strongest delivery skill<input id="strength" placeholder="e.g. Eye contact"></label><label>My ONE upgrade for Take 2<select id="upgrade"><option></option><option>Speak louder</option><option>Slow down</option><option>Pause more</option><option>Vary my voice</option><option>Use natural facial expression</option><option>Look up more</option><option>Use one purposeful gesture</option><option>Improve my posture</option></select></label><label>After Take 2, I improved<select id="improved"><option></option><option>Not yet</option><option>A little</option><option>Definitely</option></select></label></div><button id="finish">Complete mission + download PDF</button></article>
+<article id="done" class="task done"><div class="trophy">🏆</div><h2>Mission complete!</h2><p>Your answers are ready for submission.</p><button id="pdfAgain">Download submission PDF</button><button id="review" class="light">Review my answers</button></article>
+</div></section></main><div id="toast"></div></body></html>
